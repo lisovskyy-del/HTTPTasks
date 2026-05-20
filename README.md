@@ -129,3 +129,62 @@ Server - Веб-сервер та його версія, на який ми ві
 **Що буде, якщо Content-Type не збігається з реальним вмістом тіла?**
 
 Зловмисник може завантажити файл з нешкідливим Content-Type, але браузер виконає його як скрипт.
+
+## Завдання 4 і 5 є в папці MainProgram
+
+## Завдання 4
+
+**Спробуйте зробити запит до неіснуючого URL — що повертає StatusCode?**
+
+Status: 404 NotFound
+
+Date: Wed, 20 May 2026 16:56:24 GMT
+
+Connection: keep-alive
+
+Server: gunicorn/19.9.0
+
+Access-Control-Allow-Origin: *
+
+Access-Control-Allow-Credentials: true
+
+
+    <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+    <title>404 Not Found</title>
+    <h1>Not Found</h1>
+    <p>The requested URL was not found on the server.  If you entered the URL manually please check your spelling and try again.</p>
+
+**Порівняйте вивід з результатом curl -v з Завдання 1.**
+
+curl -v показує те саме, але більш детально
+
+## Завдання 5
+
+**Що сервер httpbin.org повернув у полі json відповіді? Чи збіглося з тим, що ви надіслали?**
+
+    {
+        "args": {},
+        "data": "{\"name\":\"Student\",\"course\":\"Networking\"}",
+        "files": {},
+        "form": {},
+        "headers": {
+            "Content-Length": "40",
+            "Content-Type": "application/json; charset=utf-8",
+            "Host": "httpbin.org",
+            "X-Amzn-Trace-Id": "Root=1-6a0de831-772c8ce96e8a441073a957fc"
+        },
+        "json": {
+            "course": "Networking",
+            "name": "Student"
+        },
+        "origin": "213.109.148.143",
+        "url": "https://httpbin.org/post"
+    }
+
+Збіглося, тому що ми передали наше ім'я, курс, та тип контенту
+
+**Навіщо потрібен заголовок Content-Type? Що буде без нього?**
+
+Без Content-Type отримувач не знає - це JSON, HTML, чи бінарний файл.
+
+Що буде без нього: Браузер увімкне MIME sniffing, спробує сам вгадати тип по вмісту.
